@@ -1,5 +1,6 @@
 import { t } from '../../common/util';
 
+const TODO_FORM_ENDPOINT = '/g/todo/add.csp';
 const TODO_ENDPOINT = '/g/todo/command_add.csp?';
 
 interface DialogContext {
@@ -171,6 +172,7 @@ export function buildTodoPanel(root: HTMLElement): HTMLElement {
         'todo_submit_failed',
         '追加に失敗しました。再度お試しください。',
       );
+      message.classList.add('bgs-todo-message--error');
     } finally {
       setBusy(false);
     }
@@ -187,6 +189,17 @@ interface TodoFormValue {
 }
 
 async function submitTodo(root: HTMLElement, v: TodoFormValue): Promise<void> {
+  // いちど GET しないと Todo 追加リクエストが失敗する時がある
+  const primeRes = await fetch(TODO_FORM_ENDPOINT, {
+    method: 'GET',
+    credentials: 'same-origin',
+  });
+  if (!primeRes.ok) {
+    throw new Error(
+      `GET ${TODO_FORM_ENDPOINT} failed: HTTP ${primeRes.status}`,
+    );
+  }
+
   // Re-read csrf_ticket from the live dialog at submit time. Garoon rotates
   // it between operations and reuses the dialog DOM across opens, so a value
   // captured when the panel was built can be stale by the time we POST.
@@ -217,10 +230,27 @@ async function submitTodo(root: HTMLElement, v: TodoFormValue): Promise<void> {
     body: fd,
     credentials: 'same-origin',
   });
-  // Don't gate on res.redirected — Garoon's command_*.csp endpoints return a
-  // 302 to the list view on success too, which fetch follows transparently.
-  if (!res.ok) {
-    throw new Error(`HTTP ${res.status}`);
+  // Garoon's command_add.csp returns 302 → list view only on success. Anything
+  // else (2xx with an error page re-rendered in place, 4xx, 5xx) is failure.
+  // fetch follows the 302 transparently, so res.redirected is the only signal
+  // that the original response was the success 302 — res.status reflects the
+  // followed list-view response, not the original.
+  if (!res.redirected) {
+    let body = '';
+    try {
+      body = await res.text();
+    } catch {
+      // body may be unreadable (already consumed, network error mid-stream);
+      // surface what we have rather than masking the original failure.
+    }
+    console.error('[bgs] todo add failed', {
+      status: res.status,
+      statusText: res.statusText,
+      redirected: res.redirected,
+      url: res.url,
+      body: body,
+    });
+    throw new Error(`HTTP ${res.status} (no redirect)`);
   }
 }
 
