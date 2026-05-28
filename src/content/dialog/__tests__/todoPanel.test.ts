@@ -77,9 +77,82 @@ describe('buildTodoPanel — csrf_ticket freshness', () => {
     // Let the async submit handler resolve.
     await new Promise(r => setTimeout(r, 0));
 
-    expect(fetchMock).toHaveBeenCalledTimes(1);
-    const body = fetchMock.mock.calls[0][1].body as FormData;
+    // submitTodo issues two requests: a priming GET to /g/todo/add.csp followed
+    // by the actual POST. csrf_ticket only lives on the POST.
+    expect(fetchMock).toHaveBeenCalledTimes(2);
+    const postCall = fetchMock.mock.calls.find(
+      c => (c[1] as RequestInit)?.method === 'POST',
+    )!;
+    const body = (postCall[1] as RequestInit).body as FormData;
     expect(body.get('csrf_ticket')).toBe('FRESH_TICKET');
+  });
+
+  it('GETs /g/todo/add.csp before POSTing so Garoon primes the server-side add session', async () => {
+    const root = makeDialogRoot({ csrfTicket: 'T', bdate: '2026-05-16' });
+    const panel = buildTodoPanel(root);
+    document.body.appendChild(panel);
+
+    // GET response is irrelevant beyond being ok; the POST is what we care
+    // about. Use a redirected POST so submitTodo completes the happy path.
+    const getRes = new Response('', { status: 200 });
+    const postRes = new Response('', { status: 200 });
+    Object.defineProperty(postRes, 'redirected', { value: true });
+    const fetchMock = vi
+      .fn()
+      .mockResolvedValueOnce(getRes)
+      .mockResolvedValueOnce(postRes);
+    vi.stubGlobal('fetch', fetchMock);
+
+    Object.defineProperty(window, 'location', {
+      configurable: true,
+      value: { ...window.location, reload: vi.fn() },
+    });
+
+    panel.querySelector<HTMLInputElement>('input[name="title"]')!.value = 'x';
+    panel.querySelector<HTMLFormElement>('form')!.requestSubmit();
+    await new Promise(r => setTimeout(r, 0));
+
+    expect(fetchMock).toHaveBeenCalledTimes(2);
+    const [firstUrl, firstInit] = fetchMock.mock.calls[0] as [
+      string,
+      RequestInit,
+    ];
+    const [secondUrl, secondInit] = fetchMock.mock.calls[1] as [
+      string,
+      RequestInit,
+    ];
+    expect(firstUrl).toBe('/g/todo/add.csp');
+    expect(firstInit.method).toBe('GET');
+    expect(secondUrl).toBe('/g/todo/command_add.csp?');
+    expect(secondInit.method).toBe('POST');
+  });
+
+  it('treats a failed priming GET as failure and skips the POST', async () => {
+    const root = makeDialogRoot({ csrfTicket: 'T', bdate: '2026-05-16' });
+    const panel = buildTodoPanel(root);
+    document.body.appendChild(panel);
+
+    const fetchMock = vi
+      .fn()
+      .mockResolvedValueOnce(new Response('', { status: 500 }));
+    vi.stubGlobal('fetch', fetchMock);
+
+    const reloadSpy = vi.fn();
+    Object.defineProperty(window, 'location', {
+      configurable: true,
+      value: { ...window.location, reload: reloadSpy },
+    });
+
+    panel.querySelector<HTMLInputElement>('input[name="title"]')!.value = 'x';
+    panel.querySelector<HTMLFormElement>('form')!.requestSubmit();
+    await new Promise(r => setTimeout(r, 0));
+
+    // GET failed → bail out before issuing the POST.
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+    expect(reloadSpy).not.toHaveBeenCalled();
+    const message = panel.querySelector<HTMLElement>('.bgs-todo-message')!;
+    expect(message.textContent).toMatch(/失敗|fail/i);
+    expect(message.classList.contains('bgs-todo-message--error')).toBe(true);
   });
 
   it('stops Enter from bubbling to ancestors but leaves default submit intact', () => {
@@ -132,6 +205,38 @@ describe('buildTodoPanel — csrf_ticket freshness', () => {
     // textarea's default newline behavior must remain intact.
     expect(ancestorHandler).not.toHaveBeenCalled();
     expect(event.defaultPrevented).toBe(false);
+  });
+
+  it('treats a non-redirected 2xx response as failure (Garoon re-renders the form/error page in place on failure)', async () => {
+    const root = makeDialogRoot({
+      csrfTicket: 'T',
+      bdate: '2026-05-16',
+    });
+    const panel = buildTodoPanel(root);
+    document.body.appendChild(panel);
+
+    // Failure path: command_add.csp returns 200 with an error page rather than
+    // 302-ing to the list. res.ok is misleadingly true, so we must gate on
+    // res.redirected to surface the failure to the user.
+    const notRedirected = new Response('', { status: 200 });
+    Object.defineProperty(notRedirected, 'redirected', { value: false });
+    const fetchMock = vi.fn().mockResolvedValue(notRedirected);
+    vi.stubGlobal('fetch', fetchMock);
+
+    const reloadSpy = vi.fn();
+    Object.defineProperty(window, 'location', {
+      configurable: true,
+      value: { ...window.location, reload: reloadSpy },
+    });
+
+    panel.querySelector<HTMLInputElement>('input[name="title"]')!.value = 'x';
+    panel.querySelector<HTMLFormElement>('form')!.requestSubmit();
+    await new Promise(r => setTimeout(r, 0));
+
+    expect(reloadSpy).not.toHaveBeenCalled();
+    const message = panel.querySelector<HTMLElement>('.bgs-todo-message')!;
+    expect(message.textContent).toMatch(/失敗|fail/i);
+    expect(message.classList.contains('bgs-todo-message--error')).toBe(true);
   });
 
   it('treats a redirected 2xx response as success (Garoon 302s to the list view on success)', async () => {
