@@ -3,16 +3,10 @@
     "message": "Better Garoon Schedule"
   },
   "ext_description": {
-    "message": "Overlays a current-time line on Garoon's day/week schedule, and adds a ToDo tab to the simple-add schedule dialog."
+    "message": "Adds a ToDo tab to the simple-add schedule dialog."
   },
   "options": {
     "message": "Options"
-  },
-  "opt_schedule_view_title": {
-    "message": "Schedule view"
-  },
-  "opt_shows_time_indicator_label": {
-    "message": "Show current time line"
   },
   "opt_schedule_add_popup_title": {
     "message": "Schedule add popup"
