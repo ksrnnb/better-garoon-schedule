@@ -1,8 +1,6 @@
-import { init as initTimeIndicator } from './content/timeIndicatorController';
 import { init as initDialogEnhancer } from './content/dialog/controller';
 
 function bootstrap(): void {
-  initTimeIndicator();
   initDialogEnhancer();
 }
 

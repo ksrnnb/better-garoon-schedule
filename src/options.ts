@@ -15,10 +15,6 @@ async function init() {
   localizeHTML();
 
   const v = await store.load();
-  const showsTimeIndicator = input(
-    'shows-time-indicator',
-    v.showsTimeIndicator !== false,
-  );
   const showsTodoTab = input('shows-todo-tab', v.showsTodoTab !== false);
 
   document
@@ -26,7 +22,6 @@ async function init() {
     .addEventListener('submit', async ev => {
       ev.preventDefault();
       await store.save({
-        showsTimeIndicator: showsTimeIndicator.checked,
         showsTodoTab: showsTodoTab.checked,
       });
       const saved = document.querySelector<HTMLSpanElement>('.saved')!;

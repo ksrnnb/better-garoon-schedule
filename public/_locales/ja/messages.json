@@ -3,16 +3,10 @@
     "message": "Better Garoon Schedule"
   },
   "ext_description": {
-    "message": "Garoon の日/週スケジュールに現在時刻のラインを重ねて表示し、予定の簡易登録ダイアログに ToDo を追加するタブを表示します。"
+    "message": "予定の簡易登録ダイアログに ToDo を追加するタブを表示します。"
   },
   "options": {
     "message": "オプション"
-  },
-  "opt_schedule_view_title": {
-    "message": "スケジュール表示"
-  },
-  "opt_shows_time_indicator_label": {
-    "message": "現在時刻のラインを表示する"
   },
   "opt_schedule_add_popup_title": {
     "message": "予定登録のポップアップ"
