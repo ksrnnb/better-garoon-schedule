@@ -13,61 +13,61 @@ importers:
         version: 'link:'
     devDependencies:
       '@types/chrome':
-        specifier: ^0.0.278
+        specifier: 0.0.278
         version: 0.0.278
       '@types/node':
-        specifier: ^25.6.0
+        specifier: 25.6.0
         version: 25.6.0
       '@types/webpack':
-        specifier: ^5.28.5
+        specifier: 5.28.5
         version: 5.28.5(webpack-cli@5.1.4)
       '@typescript-eslint/eslint-plugin':
-        specifier: ^8.9.0
+        specifier: 8.59.1
         version: 8.59.1(@typescript-eslint/parser@8.59.1(eslint@9.39.4)(typescript@5.9.3))(eslint@9.39.4)(typescript@5.9.3)
       '@typescript-eslint/parser':
-        specifier: ^8.9.0
+        specifier: 8.59.1
         version: 8.59.1(eslint@9.39.4)(typescript@5.9.3)
       copy-webpack-plugin:
-        specifier: ^12.0.2
+        specifier: 12.0.2
         version: 12.0.2(webpack@5.106.2)
       eslint:
-        specifier: ^9.12.0
+        specifier: 9.39.4
         version: 9.39.4
       eslint-config-prettier:
-        specifier: ^9.1.0
+        specifier: 9.1.2
         version: 9.1.2(eslint@9.39.4)
       eslint-plugin-prettier:
-        specifier: ^5.2.1
+        specifier: 5.5.5
         version: 5.5.5(@types/eslint@9.6.1)(eslint-config-prettier@9.1.2(eslint@9.39.4))(eslint@9.39.4)(prettier@3.8.3)
       eslint-webpack-plugin:
-        specifier: ^6.0.0
+        specifier: 6.0.0
         version: 6.0.0(eslint@9.39.4)(webpack@5.106.2)
       jsdom:
-        specifier: ^29.0.2
+        specifier: 29.1.1
         version: 29.1.1
       prettier:
-        specifier: ^3.3.3
+        specifier: 3.8.3
         version: 3.8.3
       sharp:
-        specifier: ^0.34.5
+        specifier: 0.34.5
         version: 0.34.5
       ts-loader:
-        specifier: ^9.5.1
+        specifier: 9.5.7
         version: 9.5.7(typescript@5.9.3)(webpack@5.106.2)
       ts-node:
-        specifier: ^10.9.2
+        specifier: 10.9.2
         version: 10.9.2(@types/node@25.6.0)(typescript@5.9.3)
       typescript:
-        specifier: ^5.6.3
+        specifier: 5.9.3
         version: 5.9.3
       vitest:
-        specifier: ^4.1.5
+        specifier: 4.1.5
         version: 4.1.5(@types/node@25.6.0)(jsdom@29.1.1)(vite@8.0.10(@types/node@25.6.0)(terser@5.46.2))
       webpack:
-        specifier: ^5.95.0
+        specifier: 5.106.2
         version: 5.106.2(webpack-cli@5.1.4)
       webpack-cli:
-        specifier: ^5.1.4
+        specifier: 5.1.4
         version: 5.1.4(webpack@5.106.2)
 
 packages:
