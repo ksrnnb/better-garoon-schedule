@@ -25,3 +25,7 @@ jobs:
       - run: pnpm typecheck
 
       - run: pnpm test
+
+      # 本番ビルド (lint エラーでも失敗する) が通ることまで確認する。
+      # Renovate の自動マージで webpack / loader の更新がビルドを壊すのを防ぐ。
+      - run: pnpm build
