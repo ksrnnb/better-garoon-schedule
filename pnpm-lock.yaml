@@ -7,10 +7,6 @@ settings:
 importers:
 
   .:
-    dependencies:
-      better-garoon-schedule:
-        specifier: 'link:'
-        version: 'link:'
     devDependencies:
       '@types/chrome':
         specifier: 0.0.278
