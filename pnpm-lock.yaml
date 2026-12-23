@@ -16,7 +16,7 @@ importers:
         version: 25.9.12
       '@types/webpack':
         specifier: 5.28.5
-        version: 5.28.5(sharp@0.35.6(@types/node@25.9.12))(webpack-cli@7.3.2)
+        version: 5.28.5(sharp@0.35.6(@types/node@25.9.12))(webpack-cli@7.3.3)
       '@typescript-eslint/eslint-plugin':
         specifier: 8.75.0
         version: 8.75.0(@typescript-eslint/parser@8.75.0(eslint@10.16.0)(typescript@5.9.3))(eslint@10.16.0)(typescript@5.9.3)
@@ -30,11 +30,11 @@ importers:
         specifier: 10.16.0
         version: 10.16.0
       eslint-config-prettier:
-        specifier: 10.1.9
-        version: 10.1.9(eslint@10.16.0)
+        specifier: 10.2.0
+        version: 10.2.0(eslint@10.16.0)
       eslint-plugin-prettier:
         specifier: 5.5.7
-        version: 5.5.7(@types/eslint@9.6.1)(eslint-config-prettier@10.1.9(eslint@10.16.0))(eslint@10.16.0)(prettier@3.10.2)
+        version: 5.5.7(@types/eslint@9.6.1)(eslint-config-prettier@10.2.0(eslint@10.16.0))(eslint@10.16.0)(prettier@3.10.2)
       eslint-webpack-plugin:
         specifier: 6.0.0
         version: 6.0.0(eslint@10.16.0)(webpack@5.113.0)
@@ -61,10 +61,10 @@ importers:
         version: 5.1.2(@types/node@25.9.12)(jsdom@31.0.1)(vite@8.0.10(@types/node@25.9.12)(terser@5.51.4))
       webpack:
         specifier: 5.113.0
-        version: 5.113.0(sharp@0.35.6(@types/node@25.9.12))(webpack-cli@7.3.2)
+        version: 5.113.0(sharp@0.35.6(@types/node@25.9.12))(webpack-cli@7.3.3)
       webpack-cli:
-        specifier: 7.3.2
-        version: 7.3.2(webpack@5.113.0)
+        specifier: 7.3.3
+        version: 7.3.3(webpack@5.113.0)
 
 packages:
 
@@ -822,8 +822,8 @@ packages:
     resolution: {integrity: sha512-TtpcNJ3XAzx3Gq8sWRzJaVajRs0uVxA2YAkdb1jm2YkPz4G6egUFAyA3n5vtEIZefPk5Wa4UXbKuS5fKkJWdgA==}
     engines: {node: '>=10'}
 
-  eslint-config-prettier@10.1.9:
-    resolution: {integrity: sha512-JnOR0K4u67CWOiSS3vaduGlLUWS32lGiyglMIV6AyvK9DBRpS+QhR2ESKaUe2eWGRsdVmrxy77yaOk2hzDa4Bg==}
+  eslint-config-prettier@10.2.0:
+    resolution: {integrity: sha512-cHIX3FC55lfB6ZTW6Gim/z4/y5kXu+GMGvlU8TJ6QzZFMs3M4SPiUvTx1jp8F7lE/hPv0pXAB3J7AcBo/DINvA==}
     hasBin: true
     peerDependencies:
       eslint: '>=7.0.0'
@@ -1609,8 +1609,8 @@ packages:
     resolution: {integrity: sha512-BMhLD/Sw+GbJC21C/UgyaZX41nPt8bUTg+jWyDeg7e7YN4xOM05YPSIXceACnXVtqyEw/LMClUQMtMZ+PGGpqQ==}
     engines: {node: '>=20'}
 
-  webpack-cli@7.3.2:
-    resolution: {integrity: sha512-YHSjpICQcu4cWsz0KsQVDrXuCYPs2O4r7TqY3tIZEiriAzaYKm9C9Lm87BRTmnR9m5wX8C1ivnGz/b3P+LKPzw==}
+  webpack-cli@7.3.3:
+    resolution: {integrity: sha512-oAceugsrptqM8+nPAfIh0MNBAbdm16PnH/+cOoLn1i9LZZU7jztYiqpcQm+ixlM/8lNCNtUPRdg9hYgLdwklsw==}
     engines: {node: '>=20.9.0'}
     hasBin: true
     peerDependencies:
@@ -2029,11 +2029,11 @@ snapshots:
     dependencies:
       undici-types: 7.24.6
 
-  '@types/webpack@5.28.5(sharp@0.35.6(@types/node@25.9.12))(webpack-cli@7.3.2)':
+  '@types/webpack@5.28.5(sharp@0.35.6(@types/node@25.9.12))(webpack-cli@7.3.3)':
     dependencies:
       '@types/node': 25.9.12
       tapable: 2.3.3
-      webpack: 5.113.0(sharp@0.35.6(@types/node@25.9.12))(webpack-cli@7.3.2)
+      webpack: 5.113.0(sharp@0.35.6(@types/node@25.9.12))(webpack-cli@7.3.3)
     transitivePeerDependencies:
       - '@minify-html/node'
       - '@napi-rs/image'
@@ -2356,7 +2356,7 @@ snapshots:
       schema-utils: 4.8.6(webpack@5.113.0)
       serialize-javascript: 7.1.5
       tinyglobby: 0.2.16
-      webpack: 5.113.0(sharp@0.35.6(@types/node@25.9.12))(webpack-cli@7.3.2)
+      webpack: 5.113.0(sharp@0.35.6(@types/node@25.9.12))(webpack-cli@7.3.3)
 
   create-require@1.1.1: {}
 
@@ -2402,11 +2402,11 @@ snapshots:
 
   escape-string-regexp@4.0.0: {}
 
-  eslint-config-prettier@10.1.9(eslint@10.16.0):
+  eslint-config-prettier@10.2.0(eslint@10.16.0):
     dependencies:
       eslint: 10.16.0
 
-  eslint-plugin-prettier@5.5.7(@types/eslint@9.6.1)(eslint-config-prettier@10.1.9(eslint@10.16.0))(eslint@10.16.0)(prettier@3.10.2):
+  eslint-plugin-prettier@5.5.7(@types/eslint@9.6.1)(eslint-config-prettier@10.2.0(eslint@10.16.0))(eslint@10.16.0)(prettier@3.10.2):
     dependencies:
       eslint: 10.16.0
       prettier: 3.10.2
@@ -2414,7 +2414,7 @@ snapshots:
       synckit: 0.12.3
     optionalDependencies:
       '@types/eslint': 9.6.1
-      eslint-config-prettier: 10.1.9(eslint@10.16.0)
+      eslint-config-prettier: 10.2.0(eslint@10.16.0)
 
   eslint-scope@9.1.2:
     dependencies:
@@ -2434,7 +2434,7 @@ snapshots:
       micromatch: 4.0.8
       normalize-path: 3.0.0
       schema-utils: 4.3.3
-      webpack: 5.113.0(sharp@0.35.6(@types/node@25.9.12))(webpack-cli@7.3.2)
+      webpack: 5.113.0(sharp@0.35.6(@types/node@25.9.12))(webpack-cli@7.3.3)
 
   eslint@10.16.0:
     dependencies:
@@ -2724,7 +2724,7 @@ snapshots:
       jest-worker: 27.5.1
       schema-utils: 4.8.6(webpack@5.113.0)
       terser: 5.51.4
-      webpack: 5.113.0(sharp@0.35.6(@types/node@25.9.12))(webpack-cli@7.3.2)
+      webpack: 5.113.0(sharp@0.35.6(@types/node@25.9.12))(webpack-cli@7.3.3)
     optionalDependencies:
       sharp: 0.35.6(@types/node@25.9.12)
 
@@ -2840,7 +2840,7 @@ snapshots:
       ajv-formats: 3.0.1(ajv@8.20.0)
       ajv-keywords: 5.1.0(ajv@8.20.0)
     optionalDependencies:
-      webpack: 5.113.0(sharp@0.35.6(@types/node@25.9.12))(webpack-cli@7.3.2)
+      webpack: 5.113.0(sharp@0.35.6(@types/node@25.9.12))(webpack-cli@7.3.3)
 
   semver@7.7.4: {}
 
@@ -2970,7 +2970,7 @@ snapshots:
       picomatch: 4.0.4
       source-map: 0.7.6
       typescript: 5.9.3
-      webpack: 5.113.0(sharp@0.35.6(@types/node@25.9.12))(webpack-cli@7.3.2)
+      webpack: 5.113.0(sharp@0.35.6(@types/node@25.9.12))(webpack-cli@7.3.3)
 
   ts-node@10.9.2(@types/node@25.9.12)(typescript@5.9.3):
     dependencies:
@@ -3059,14 +3059,14 @@ snapshots:
 
   webidl-conversions@8.0.1: {}
 
-  webpack-cli@7.3.2(webpack@5.113.0):
+  webpack-cli@7.3.3(webpack@5.113.0):
     dependencies:
       '@discoveryjs/json-ext': 1.1.0
       commander: 14.0.3
       envinfo: 7.21.0
       interpret: 3.1.1
       rechoir: 1.0.0
-      webpack: 5.113.0(sharp@0.35.6(@types/node@25.9.12))(webpack-cli@7.3.2)
+      webpack: 5.113.0(sharp@0.35.6(@types/node@25.9.12))(webpack-cli@7.3.3)
       webpack-merge: 6.0.1
 
   webpack-merge@6.0.1:
@@ -3077,7 +3077,7 @@ snapshots:
 
   webpack-sources@3.7.1: {}
 
-  webpack@5.113.0(sharp@0.35.6(@types/node@25.9.12))(webpack-cli@7.3.2):
+  webpack@5.113.0(sharp@0.35.6(@types/node@25.9.12))(webpack-cli@7.3.3):
     dependencies:
       '@types/estree': 1.0.8
       '@types/json-schema': 7.0.15
@@ -3096,7 +3096,7 @@ snapshots:
       watchpack: 2.6.4
       webpack-sources: 3.7.1
     optionalDependencies:
-      webpack-cli: 7.3.2(webpack@5.113.0)
+      webpack-cli: 7.3.3(webpack@5.113.0)
     transitivePeerDependencies:
       - '@minify-html/node'
       - '@napi-rs/image'
